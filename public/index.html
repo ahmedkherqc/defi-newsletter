@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Defi newsletter</title>
+    <meta name="description" content="أخبار الاختبار والتكنولوجيا وشارك تانك، مصر والعالم." />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <!-- LOGO SLOT: to use his logo, put the file in public/ and point the img
+             src at it (e.g. /logo.png). Nothing else needs to change. -->
+        <a class="brand" href="/">
+          <span class="brand-logo">
+            <img src="/logo.svg" alt="" width="44" height="44" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Defi newsletter</span>
+            <span class="brand-tag" data-i18n="tagline">أخبار الاختبار والتكنولوجيا والشركات الناشئة</span>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <div class="search">
+            <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="9" cy="9" r="6"></circle>
+              <line x1="13.5" y1="13.5" x2="18" y2="18"></line>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="ابحث في كل الأخبار…"
+              aria-label="search"
+            />
+            <button id="search-clear" class="search-clear" type="button" hidden aria-label="clear">×</button>
+          </div>
+
+          <button id="lang-toggle" class="ghost-button" type="button" aria-label="switch language">
+            <span class="lang-current">EN</span>
+          </button>
+
+          <button id="refresh-button" class="ghost-button refresh" type="button" aria-label="refresh">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M16.5 9a6.5 6.5 0 1 0-1.9 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+              <path d="M16.8 4.2v4.9h-4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-i18n="refresh">تحديث</span>
+          </button>
+        </div>
+      </div>
+      <div class="meta-strip">
+        <span id="updated-at" class="updated"></span>
+        <span id="search-summary" class="search-summary" hidden></span>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Motivational card: teaser when idle, tap to reveal, tap again for the next. -->
+      <button id="quote-card" class="quote-card" type="button">
+        <span class="quote-eyebrow" data-i18n="quoteTeaser">جرعة تحفيز</span>
+        <span class="quote-text" id="quote-text" dir="auto"></span>
+        <span class="quote-by" id="quote-by" dir="auto"></span>
+        <span class="quote-hint" id="quote-hint" data-i18n="quoteHint">اضغط للاقتباس</span>
+      </button>
+
+      <!-- Video card: facade until it is opened, so nothing loads on first paint. -->
+      <section class="video-card">
+        <div class="video-frame" id="video-frame"></div>
+        <div class="video-meta">
+          <span class="video-caption" id="video-caption" dir="auto"></span>
+          <a class="video-link" id="video-link" target="_blank" rel="noopener noreferrer" data-i18n="openYouTube">فتح على يوتيوب</a>
+        </div>
+      </section>
+
+      <!-- Daily archive calendar -->
+      <section class="calendar-card">
+        <div class="calendar-head">
+          <h2 class="calendar-title" data-i18n="archiveTitle">أرشيف الأيام</h2>
+          <div class="month-nav">
+            <button id="cal-prev" class="cal-nav" type="button" data-i18n-aria="prevMonth" aria-label="previous month">‹</button>
+            <span id="cal-month" class="cal-month"></span>
+            <button id="cal-next" class="cal-nav" type="button" data-i18n-aria="nextMonth" aria-label="next month">›</button>
+          </div>
+        </div>
+        <div class="calendar-weekdays" id="cal-weekdays"></div>
+        <div class="calendar-grid" id="cal-grid"></div>
+        <p class="calendar-hint" data-i18n="archiveHint">الأيام المعلّمة عندها نسخة محفوظة. اضغط على يوم تشوف عناوينه.</p>
+      </section>
+
+      <div id="archive-banner" class="archive-banner" hidden>
+        <span id="archive-banner-text"></span>
+        <button id="archive-back" class="banner-button" type="button" data-i18n="backToToday">رجوع لآخر الأخبار</button>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+      <div id="error-banner" class="error-banner" hidden>
+        <span data-i18n="loadError">تعذّر تحميل الأخبار.</span>
+        <button id="retry-button" class="ghost-button" type="button" data-i18n="retry">إعادة المحاولة</button>
+      </div>
+      <div id="sections"></div>
+      <div id="no-results" class="no-results" hidden data-i18n="noResults">مفيش نتايج للبحث ده.</div>
+
+      <details id="sources-panel" class="sources-panel" hidden>
+        <summary><span data-i18n="sourcesTitle">المصادر</span> <span id="sources-status" class="sources-status"></span></summary>
+        <ul id="sources-list" class="sources-list"></ul>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <span data-i18n="footerNote">كل الأخبار من خلاصة RSS بتاعة كل مصدر. الروابط بتفتح في تاب جديد.</span>
+    </footer>
+
+    <template id="section-template">
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title"></h2>
+          <div class="section-controls">
+            <div class="chips" role="group"></div>
+          </div>
+        </div>
+        <p class="section-note" hidden></p>
+        <div class="grid"></div>
+        <p class="section-empty" hidden></p>
+      </section>
+    </template>
+
+    <template id="card-template">
+      <article class="card">
+        <div class="card-top">
+          <span class="badge source"></span>
+          <span class="badge region"></span>
+        </div>
+        <h3 class="card-title" dir="auto"><a target="_blank" rel="noopener noreferrer"></a></h3>
+        <p class="card-summary" dir="auto"></p>
+        <a class="read-more" target="_blank" rel="noopener noreferrer">
+          <span class="read-more-label"></span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="card-foot">
+          <span class="time"></span>
+          <span class="outlet"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

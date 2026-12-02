@@ -1,0 +1,14 @@
+{
+  "name": "news-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual (AR/EN) news desk: testing, tech, Shark Tank and startup funding, with an Egypt/World filter.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

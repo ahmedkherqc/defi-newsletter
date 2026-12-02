@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Defi newsletter">
+  <!-- Placeholder mark: a white N for "news". Replace this file (or the img src
+       in index.html) with the real logo and the header keeps working. -->
+  <path d="M20 46V18l24 28V18" fill="none" stroke="#ffffff" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="20" r="4" fill="#ffffff" opacity="0.9"/>
+</svg>
